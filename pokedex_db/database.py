@@ -5,6 +5,7 @@ sqlite_url = f"sqlite:///{sqlite_file_name}"
 
 engine = create_engine(sqlite_url, echo=False)
 
+
 def get_session():
     with Session(engine) as session:
         yield session

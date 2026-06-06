@@ -7,11 +7,7 @@ from models import Entrenador, Participacion, Pokemon, PokemonTipo, Region, Tipo
 
 def pokemon_alto_nivel(session: Session, umbral: int = 70) -> List[Pokemon]:
     """Retorna los Pokémon con nivel mayor o igual al umbral, ordenados de mayor a menor nivel."""
-    stmt = (
-        select(Pokemon)
-        .where(Pokemon.nivel >= umbral)
-        .order_by(Pokemon.nivel.desc())
-    )
+    stmt = select(Pokemon).where(Pokemon.nivel >= umbral).order_by(Pokemon.nivel.desc())
     return list(session.exec(stmt).all())
 
 
@@ -32,7 +28,7 @@ def shiny_con_apodo(session: Session) -> List[Tuple[str, str, int, str]]:
         select(Pokemon.nombre, Pokemon.apodo, Pokemon.nivel, Entrenador.nombre)
         .join(Entrenador)
         .where(Pokemon.es_shiny == True)  # noqa: E712
-        .where(Pokemon.apodo != None)     # noqa: E711
+        .where(Pokemon.apodo != None)  # noqa: E711
     )
     return list(session.exec(stmt).all())
 
@@ -93,12 +89,12 @@ def consulta_libre(session: Session) -> List[dict]:
     """
     Responde a la pregunta: ¿Cuál es el poder de combate acumulado (suma de vida) y el rango
     de niveles (máximo y mínimo) que maneja cada entrenador en su equipo Pokémon activo?
-    
+
     Se utiliza SQL crudo porque calcular múltiples funciones de agregación (SUM, MAX, MIN)
     sobre una misma agrupación es altamente idiomático y eficiente en SQL clásico.
     """
     sql = text(
-        '''
+        """
         SELECT 
             e.nombre as entrenador, 
             MAX(p.nivel) as nivel_maximo, 
@@ -108,7 +104,7 @@ def consulta_libre(session: Session) -> List[dict]:
         JOIN pokemon p ON e.id = p.entrenador_id
         GROUP BY e.id, e.nombre
         ORDER BY total_hp DESC;
-        '''
+        """
     )
     # Ejecutamos, pedimos resultados como diccionarios (mappings) y convertimos a list[dict]
     resultados = session.exec(sql).mappings().all()
