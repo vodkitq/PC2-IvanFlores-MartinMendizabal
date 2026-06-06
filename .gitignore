@@ -1,0 +1,13 @@
+# Bases de datos locales (Prohibido subir por rúbrica)
+*.db
+pokedex.db
+
+# Cachés de Python y Ruff
+__pycache__/
+.ruff_cache/
+*.pyc
+
+# Entornos virtuales (por si acaso creas uno dentro de la carpeta)
+env/
+venv/
+.venv/
