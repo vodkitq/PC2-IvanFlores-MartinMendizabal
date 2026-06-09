@@ -4,9 +4,12 @@ Proyecto de la Evaluación Complementaria 02 para la asignatura de Programación
 
 ## Requisitos Previos e Instalación
 
-Para asegurar la reproducibilidad del proyecto, se recomienda utilizar un entorno virtual de Conda o venv.
+Para asegurar la reproducibilidad del proyecto y evitar conflictos de dependencias, es obligatorio utilizar un entorno virtual. Se proveen instrucciones para **Conda**
 
-1. **Crear y activar el entorno (Ejemplo con Conda):**
-   ```bash
-   conda create -n pokedex_env python=3.11
-   conda activate pokedex_env
+### Usando Conda
+Se ha incluido un archivo `environment.yml` para clonar el entorno exacto.
+
+1. Abre tu terminal y clona el repositorio.
+2. Crea el entorno a partir del archivo de configuración:
+
+   conda env create -f environment.yml

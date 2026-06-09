@@ -41,8 +41,10 @@ def poblar_base_datos() -> None:
         volador = Tipo(nombre="Volador", color_hex="#A890F0")
         veneno = Tipo(nombre="Veneno", color_hex="#A040A0")
         tierra = Tipo(nombre="Tierra", color_hex="#E0C068")
+        roca = Tipo(nombre="Roca", color_hex="#B8A038")
+
         session.add_all(
-            [fuego, agua, electrico, planta, bicho, volador, veneno, tierra]
+            [fuego, agua, electrico, planta, bicho, volador, veneno, tierra, roca]
         )
         session.commit()
 
@@ -144,6 +146,7 @@ def poblar_base_datos() -> None:
         session.add(PokemonTipo(pokemon_id=pokemones[2].id, tipo_id=electrico.id))
         session.add(PokemonTipo(pokemon_id=pokemones[3].id, tipo_id=agua.id))
         session.add(PokemonTipo(pokemon_id=pokemones[4].id, tipo_id=tierra.id))
+        session.add(PokemonTipo(pokemon_id=pokemones[4].id, tipo_id=roca.id))
         session.add(PokemonTipo(pokemon_id=pokemones[5].id, tipo_id=fuego.id))
         session.add(PokemonTipo(pokemon_id=pokemones[6].id, tipo_id=fuego.id))
         session.add(PokemonTipo(pokemon_id=pokemones[7].id, tipo_id=agua.id))
